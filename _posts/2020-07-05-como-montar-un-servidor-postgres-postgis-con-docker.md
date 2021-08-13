@@ -14,7 +14,7 @@ tags:
   - pgrouting
 ---
 
-A día de hoy son varios los cursos que estoy dando dentro de la [oferta formativa de Geoinnova](https://geoinnova.org/cursos/patricio-soriano/) en los que se tratan temas vinculados con **PostGIS**, la extensión geográfica de PostgreSQL. Los temas van desde aspectos básicos de bases de datos relacionales con  PostgreSQL hasta prácticas avanzadas usando la extensión de redes **pgRouting**.
+A día de hoy son varios los cursos que estoy dando dentro de la [oferta formativa de Geoinnova](https://geoinnova.org/perfil/patricio-soriano-castro/) en los que se tratan temas vinculados con **PostGIS**, la extensión geográfica de PostgreSQL. Los temas van desde aspectos básicos de bases de datos relacionales con  PostgreSQL hasta prácticas avanzadas usando la extensión de redes **pgRouting**.
 
 Dependiendo del sistema de operativo de los alumnos, hay veces en las que tenemos que usar distintas versiones de la base de datos y/o de sus extensiones geográficas. Esto lleva a que se planteen dudas técnicas como por ejemplo la de instalar la extensión de pgRouting para equipos Mac o la de tener habilitados varios servidores de bases de datos.
 

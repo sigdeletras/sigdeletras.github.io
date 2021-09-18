@@ -4,7 +4,7 @@ excerpt_separator: "<!--more-->"
 comments: true
 related: true
 header:
-  teaser: "/images/blog/202109-logging/04_jupiter.jpg" 
+  teaser: "/images/blog/202109-logging/04_logging_api_error.jpg" 
 categories: 
   - 2021
 tags:

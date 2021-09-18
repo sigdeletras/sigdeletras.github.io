@@ -23,7 +23,7 @@ Puede ocurrir que el desarrollo sea técnicamente correcto, que estén definidas
 
 Cuando estamos programando la aplicación, tenemos muchas herramientas para comprobar que todo vaya de la forma deseada. Pero cuando el trabajo ya está en producción y está siendo usado por el usuario final, **el caos, las llamadas y las quejas comienzan a producirse cuando el cliente no recibe la información de posibles motivos que hacen que el programa "haga lo que debe de hacer"**. Todo esto conlleva una percepción negativa del producto con las consecuencias que esto puede traer.
 
-En la siguiente entrada se va a exponer diversas **herramientas que la API de QGIS podemos usar para mejorar esa conunicación con el usuario final cuando desarrollamos un complemento de QGIS**. 
+En la siguiente entrada se va a exponer diversas **herramientas que la API de QGIS podemos usar para mejorar esa comunicación con el usuario final cuando desarrollamos un complemento de QGIS**. 
 
 Al programar usando PyQGIS contamos ya con un conjunto de opciones que nos van a facilitar añadir estas ayudas. Veremos estas posibilidades y las completaremos usando el módulo logging de Python orientado al registro procesos.
 
@@ -43,7 +43,7 @@ Tras realizar estas comprobaciones, se presenta un mensaje indicado que las tres
 
 ![Resultado final](/images/blog/202109-logging/00_plugin.jpg)
 
-Si alguno de los tres análisis no se realizar la ejecución finaliza. Esto se ha programado usando [excepciones try/except](https://docs.python.org/3/tutorial/errors.html). Pero el problema está que en el diseño original no se ofrece al usuario ningún mensaje sobre los fallos (no encontramos la capa, la conexión a la base de datos no se ha realizado, no obtenemos los datos de la API...) por lo que estamos dando una mala experiencia de usabilidad.
+Si alguno de los tres análisis no se realizar la ejecución finaliza. Esto se ha programado usando [excepciones try/except](https://docs.python.org/3/tutorial/errors.html). Pero **el problema está que en el diseño original no se ofrece al usuario ningún mensaje sobre los motivos por lo que el complemento ha fallado** (no encontramos la capa, la conexión a la base de datos no se ha realizado, no obtenemos los datos de la API...) por lo que la experiencia de usuario empieza a hacer aguas.
 
 ## Información a nivel usuario
 
@@ -55,12 +55,15 @@ Vamos a usar los dos primeros procesos (P01 y P02) para ver las opciones que ten
 
 ### Función print()
 
-Si no encontramos la capa points en nuestro proyecto vamos generar un aviso usando la función print() de Python. El mensaje de salida usará literales de cadenas formateadas ([f-string](https://docs.python.org/3/reference/lexical_analysis.html#f-strings)) para añadir el nombre de la capa. Esto nos permitiría pasar a una función el código y reaprovecharlo. Completamos los mensajes devolviendo también el error de la excepción.
+Si no encontramos la capa points en nuestro proyecto vamos generar un aviso usando la función print() de Python. 
 
-Todas las excepciones contarán con una instrucción return que forzará final de la función CHECK() paralizando por tanto las demás revisiones.
+El mensaje de salida usará literales de cadenas formateadas ([f-string](https://docs.python.org/3/reference/lexical_analysis.html#f-strings)) para añadir el nombre de la capa. Esto nos permitiría pasar a una función el código y reaprovecharlo. 
+
+Completamos los mensajes devolviendo también el error de la excepción.
+
+Todas las excepciones contarán con una instrucción *return* que forzará final de la función paralizando por tanto las demás revisiones.
 
 ```Python
-...
 
 def check():
     """Función que realiza una serie de comprobaciones y muestra el resultado en un mensaje
@@ -86,7 +89,6 @@ def check():
         print(error_message)
         print(f'Error: {error}')
         return
-    ...
 
 ```
 
@@ -122,7 +124,7 @@ Con la clase [QgsMessaLog](https://qgis.org/pyqgis/3.2/core/Message/QgsMessageLo
 
 Las opciones anteriores **requieren que el usuario tenga abierta bien la consola de Python o el Panel de Mensajes de Registro**. 
 
-A no ser que cierto nivel de conocimiento de QGIS, estas dos funcionalidades nos van a pasar desapercibidas. Pueden ser de gran ayuda si estamos desarrollando nosotros mismos, pero si es un proyecto para un cliente no es la mejor opción.
+A no ser que se tenga cierto nivel de conocimiento de QGIS, estas dos funcionalidades nos van a pasar desapercibidas. Pueden ser de gran ayuda si estamos desarrollando nosotros mismos, pero si es un proyecto para un cliente no es la mejor opción.
 
 La clase [QgsMessageBar](https://qgis.org/pyqgis/3.0/gui/Message/QgsMessageBar.html) nos ayudará en este sentido.
 
@@ -160,19 +162,19 @@ Forzamos el error introduciendo mal el nombre de la base de datos y vemos el res
 
 ## Logging a nivel desarrollo
 
-Todo lo mostrado hasta ahora fortalece la comunicación con el usuario de SIG. Pero como he comentado anteriormente, el registro de procesos y errores no es accesible para el desarrollador ya que es únicamente accesible en una sesión de trabajo. Cuando se cierre QGIS, todos esos datos se perderán.
+Todo lo mostrado hasta ahora fortalece la comunicación con el usuario de SIG. Pero como he comentado anteriormente, **el registro de procesos y errores no es accesible para el desarrollador ya que es únicamente accesible en una sesión de trabajo**. Cuando se cierre QGIS, todos esos datos se perderán.
 
-Para poder generar un archivo con esta información o lo que comúnmente se denomina un log de registro usaremos otra librería estándar de Python denominada [logging](https://docs.python.org/3/library/logging.html).
+Para poder generar un archivo con esta información, o lo que comúnmente se denomina un log de registro, usaremos otra librería estándar de Python denominada [logging](https://docs.python.org/3/library/logging.html).
 
-Con logging podremos programar el lanzamiento de mensajes de aviso con distintos niveles de severidad. Estos mensajes pueden ofrecerse por consola, almacenados en uno fichero o varios ficheros que puede ser guardados en local o remoto, formatear el texto de registro o integrarlo en varios módulos de nuestra librería. La documentación de la librería contiene cantidad de ejemplos.
+Con logging podremos programar el lanzamiento de mensajes de aviso con distintos niveles de severidad. Estos mensajes pueden ofrecerse por consola, almacenados en uno fichero o varios ficheros que puede ser guardados en local o remoto, formatear el texto de registro o integrarlo en varios módulos de nuestra librería. La documentación de la librería contiene cantidad de [ejemplos](https://docs.python.org/es/3/howto/logging.html).
 
-Para este ejemplo, configuramos el código para que cree un fichero de tipo .log en una carpeta denominada /log dentro del complemento de QGIS. En este fichero se irá registrando lo que ocurre en nuestra aplicación según un formato definido.
+En nuestro plugin configuramos el código para que cree un fichero de tipo .log en una carpeta concreta dentro del complemento de QGIS. En este fichero se irá registrando lo que ocurre en nuestra aplicación según un formato definido.
 
 Nuestra tercera comprobación va a corresponder con un acceso y petición HTTP a la API abierta de geocodificación [Nominatim](https://nominatim.org/release-docs/develop/api/Overview/) basada en OpenStreetMap.
 
 La petición GET será realizada con la librería [urllib](https://docs.python.org/es/3/howto/urllib2.html). Si pasamos por ejemplo una url inválida, no pasamos los parámetros correctos o no es posible realizar la conexión la excepción devolverá el mensaje de error y saldrá del flujo.
 
-urllib cuenta con su propia clase ([urllib.error](https://docs.python.org/3/library/urllib.error.html)) para la gestión de errores que usaremos.
+La librería urllib cuenta con su propia clase [urllib.error](https://docs.python.org/3/library/urllib.error.html) para la gestión de errores que usaremos.
 
 ```python
     # P03 Consulta una API

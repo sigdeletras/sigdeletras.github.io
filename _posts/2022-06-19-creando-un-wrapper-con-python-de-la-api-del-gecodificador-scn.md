@@ -12,9 +12,10 @@ tags:
   - REST API
 ---
 
-En la siguiente entrada voy a exponer un caso sencillo de acceso y consumo a datos geográficos a través de una API pública usando el lenguaje de programación Python. 
+En la siguiente entrada voy a exponer un **caso sencillo de acceso y consumo a datos geográficos a través de una API pública usando el lenguaje de programación Python**. 
 <!--more-->
-Python dispone de librerías como urlib o request para realizar peticiones http a servicios Rest API. El siguiente código es un ejemplo de cómo podríamos obtener los datos de la API que vamos a usar dentro de un script. 
+
+Python dispone de librerías como [urlib](https://docs.python.org/3/library/urllib.html) o [requests](https://pypi.org/project/requests/) para realizar peticiones http a servicios Rest API. El siguiente código es un ejemplo de cómo podríamos obtener los datos de la API que vamos a usar dentro de un script. 
 
 ```python
 import json
@@ -27,21 +28,21 @@ with request.urlopen(url) as resp:
     print(data)
 ````
 
-Intentando como siempre dar un paso más,en esta ocasión usaremos el paradigma de **programación orientado a objetos (POO)** y algunos aspectos básicos del desarrollo dirigido por test (TDD o **Test-Driven Development**) para crear un **wrapper** que permita abstraer el acceso a la API y personalizar tanto los datos obtenidos (atributos) como la forma de obtenerlos y manejarlos (métodos).
+Intentando como siempre dar un paso más, en esta ocasión usaremos el paradigma de **programación orientado a objetos (POO)** y algunos aspectos básicos del desarrollo dirigido por test (TDD o **Test-Driven Development**) para crear un **wrapper** que permita abstraer el acceso a la API y personalizar tanto los datos obtenidos (atributos) como la forma de obtenerlos y manejarlos (métodos).
 
 ##  La API: Servicio de Geocodificación de direcciones del Sistema Cartográfico Nacional
 
-Gracias a unos [tuits](https://mobile.twitter.com/gonzalo_lpgc/status/1501596985450766338) de Gonzalo López de IDERioja [@gonzalo_lpgc](@https://twitter.com/gonzalo_lpgc) conocí el Servicio de Geocodificación de direcciones del Sistema Cartográfico Nacional (España). Según la [documentación](https://cenormasgeograficas.github.io/geocodificador/) esta API REST (Interfaz de Programación de Aplicaciones) de geocodificación pública está diseñada para "buscar y obtener a partir de sus datos identificativos, la localización geográfica de cualquier dirección que se encuentre ubicada dentro del territorio español". 
+Gracias a unos [tuits](https://mobile.twitter.com/gonzalo_lpgc/status/1501596985450766338) de Gonzalo López de IDERioja [@gonzalo_lpgc](@https://twitter.com/gonzalo_lpgc) conocí el Servicio de Geocodificación de direcciones del Sistema Cartográfico Nacional (España). Según la [documentación](https://cenormasgeograficas.github.io/geocodificador/), esta Interfaz de Programación de Aplicaciones de geocodificación pública está diseñada para *"buscar y obtener a partir de sus datos identificativos, la localización geográfica de cualquier dirección que se encuentre ubicada dentro del territorio español"*. 
 
 Poder abrir este tipo de recursos geográficos y hacerlo en esta ocasión mediante un servicio de estas características permite la posibilidad de implementar de funciones de geocodificación dentro  aplicaciones escritas en diferentes lenguajes. Muy muy interesante ¿verdad?
 
-Como punto a su favor, hay también que decir que el servicio está basado en [Pelias]( https://pelias.io/) un geocodificador modular de código abierto sobre Elasticsearch desarrollado por Mapzen.
+Como punto a su favor, hay también que decir que el servicio está basado en [Pelias]( https://pelias.io/), un geocodificador modular de código abierto sobre Elasticsearch desarrollado por Mapzen.
 
-Sin entrar en mucho detalle, los endpoints del Geocodificador de SCN permiten realizar:
+Sin entrar en mucho detalle, los *endpoints* del Geocodificador de SCN permiten realizar:
 
 - Geocodificación directa (/v1/search): Método que obtiene los datos y la ubicación de una dirección o lugar, a partir de sus datos identificativos o de referencia.
 - Geocodificación inversa (/v1/reverse): Método que busca las direcciones más próximas a un punto geográfico determinado.
-- Autocompletar ((/v1/autocomplete): Método que obtiene resultados en tiempo real sin necesidad de completar todos los datos de identificación.
+- Autocompletar (/v1/autocomplete): Método que obtiene resultados en tiempo real sin necesidad de completar todos los datos de identificación.
 - Geocodificación estructurada (/v1/search/structured): (beta) Método que encuentra un lugar a partir de datos estructurados en calle, número, ciudad, etc.
 - Lugar (/v1/place): Método que obtiene detalles sobre un lugar devuelto por una consulta anterior.
 
@@ -49,7 +50,9 @@ En este primer acercamiento se va a implementar una clase que permite almacenar 
 
 ## Test-Driven Development
 
-Aunque he realizado (pocos) algunos  pinitos de testing en JavaScript, tenía mucho interés en comenzar a aprender cómo realizar desarrollos basados en pruebas. Esta técnica de diseño e implementación de software implica escribir las pruebas primero (Test First Development) y posteriormente refactorizar (refactoring). Debemos partir de unos casos de usos, escribir la prueba, verificar que falla, realizar la implementación, lanzar las pruebas de nuevo y refactorizar.
+Aunque he realizado (pocos) algunos  pinitos de testing en JavaScript, tenía mucho interés en comenzar a aprender cómo realizar desarrollos basados en pruebas. 
+
+Esta técnica de diseño e implementación de software implica escribir las pruebas primero (Test First Development) y posteriormente refactorizar (refactoring). Debemos partir de unos casos de usos, escribir la prueba, verificar que falla, realizar la implementación, lanzar las pruebas de nuevo y refactorizar.
 
 ![Lifecycle of the Test-Driven Development method. Fuente: Wikipedia](/images/blog/202206-wrapper/TDD_Global_Lifecycle.png)
 *Lifecycle of the Test-Driven Development method. Fuente: Wikipedia*
@@ -132,7 +135,7 @@ Existe también una aplicación gráfica para testear los servicios basados en P
 
 ![Programa de pruebas de servicios basados en Pelias](/images/blog/202206-wrapper/04_pelias.PNG)
 
-La API de devuelve un GeoJSON donde encontramos una información general de la búsqueda (geocoding) y a continuación los datos y coordenadas de cada uno de los resultados. La petición estará implementada dentro de la clase en un método denominada search.Como librerías necesarias se usará urllib y json. El método evaluará los resultados y almacenará no solo el GeoJSON de respuesta sino los datos de interés (endpoint, total de resultados y posibles errores).
+La API de devuelve un GeoJSON donde encontramos una información general de la búsqueda (geocoding) y a continuación los datos y coordenadas de cada uno de los resultados. La petición estará implementada dentro de la clase en un método denominada search. Como librerías necesarias se usará urllib y json. El método evaluará los resultados y almacenará no solo el GeoJSON de respuesta sino los datos de interés (endpoint, total de resultados y posibles errores).
 
 Como parámetros del método *search()* se pasará por defecto:
 
@@ -200,11 +203,11 @@ Todo el código está disponible en [GitHub](https://github.com/sigdeletras/geoc
 
 ## Y todo esto ¿para qué?
 
-Personalmente tenía ganas de indagar en  las posibilidades de la programación orientada a objetos desde Python. Contad con un objeto en el que almacenar los atributos que modelemos y definir tus propios métodos creo que tiene mucha utilidad.
+Personalmente tenía ganas de indagar en  las posibilidades de la programación orientada a objetos desde Python. Contar con un objeto en el que almacenar los atributos que modelemos y definir tus propios métodos creo que tiene mucha utilidad.
 
 Cuando conocí esta REST API lo primero que me vino a la cabeza fue montar un pluging de QGIS. La cuestión está en que ya existe un complemento llamado [Pelias Geocoding](https://plugins.qgis.org/plugins/PeliasGeocoding/) con todas las funcionalidades incorpoadas al que solo hace falta añadir la url proveedor.
 
-![Pluging Pelias Geocoder](/images/blog/202206-wrapper/04_pelias.PNG)
+![Pluging Pelias Geocoder](/images/blog/202206-wrapper/05_pluging_qgis.PNG)
 
 Este descubrimiento fue algo posterior. A pesar de ello y sún las experiencas anteriores de desarrollo complementos con acceso a datos públicos ya habían aparecedo algunas preguntas en mi cabeza:
 

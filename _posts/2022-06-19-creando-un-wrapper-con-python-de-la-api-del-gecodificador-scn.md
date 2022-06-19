@@ -4,7 +4,7 @@ excerpt_separator: "<!--more-->"
 comments: true
 related: true
 header:
-  teaser: "/images/blog/202206-wrapper/" 
+  teaser: "/images/blog/202206-wrapper/01_test_fail.PNG" 
 categories: 
   - 2022
 tags:

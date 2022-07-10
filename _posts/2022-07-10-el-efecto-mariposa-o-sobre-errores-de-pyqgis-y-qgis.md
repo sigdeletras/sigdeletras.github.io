@@ -1,5 +1,5 @@
 ---
-title:  "El efecto mariposa o sobre gestión un error en PyQIS y QGIS"
+title:  "El efecto mariposa o sobre gestión de un error en PyQIS y QGIS"
 excerpt_separator: "<!--more-->"
 comments: true
 related: true

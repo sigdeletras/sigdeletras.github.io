@@ -19,18 +19,20 @@ tags:
 
 ## Objetivos
 
-El desarrollo de este sencillo plugin de QGIS viene marcado por la necesidad de generar de forma rápida los metadatos vinculados sobre proyectos QGIS. Estos metadatos son una parte fundamental de cualquier proyecto profesional. Disponer y ofrecer una documentación de calidad debe ser considerado como un elemento diferenciador.
+El desarrollo de este sencillo plugin de QGIS viene marcado por la necesidad de generar de forma rápida los metadatos vinculados sobre proyectos QGIS. 
 
-Como en otros *"side projects"* anteriores, el desarrollo tiene un grupo de objetivos personales y formativos. En esta ocasión los puntos que guiado este trabajos han sido los siguientes:
+Estos metadatos son una parte fundamental de cualquier proyecto profesional. **Disponer y ofrecer una documentación de calidad debe ser considerado como un elemento diferenciador**.
 
-- Potenciar las opciones de la Programación Orientada a Objetos (POO) en Python mediante la clase Python (QProjectReport) que almacene os atributos y métodos necesarios y su posterior uso en el desarrollo propio de la GUI del complemento.
+Como en otros *"side projects"* anteriores, el desarrollo tiene un grupo de objetivos personales y formativos. En esta ocasión, los puntos que han guiado este trabajo han sido los siguientes:
+
+- Potenciar las opciones de la Programación Orientada a Objetos (POO) en Python mediante la creación de una **clase Python denominada QProjectReport** que almacene os atributos y métodos necesarios para su posterior importación y uso en el desarrollo propio de la GUI del complemento.
 - Escritura de código intentando aplicar al máximo la [guía de estilos de Python (PEP 8)](https://peps.python.org/pep-0008/)
 - Añadir la documentación (docstrings) del código Python.
 - Generar la [información asociada el proyecto](https://github.com/sigdeletras/project-reports-qgis-plugin/blob/master/README.md) en inglés
 
 ## Instalación y uso
 
-El complemento se encuentra disponible en el [repositorio oficial de complementos de QGIS](https://plugins.qgis.org/plugins/project_report/) y puede instalarse desde QGIS.
+El **plugin**** se encuentra disponible en el [repositorio oficial de complementos de QGIS](https://plugins.qgis.org/plugins/project_report/) y puede instalarse desde QGIS.
 
 **Ojo!!! En el momento el que se está escribiendo este complemento está pendiente de aprobación la versión 1.0 que incluye la opción de generar el informe en formato HTML**
 
@@ -38,20 +40,22 @@ Una vez instalado, el complemento es accesible desde el menú de complementos o 
 
 ![](/images/blog/202301-project_reports/menu_toolbar.png)
 
-Una vez activado, el complemento presenta las opciones de configuración obligatorios y a partir de las cuales se creará los informes correspondientes:
+Tras la activación, el complemento presenta unas opciones de configuración obligatorias partir de las cuales se creará los informes CSV o/o HTML correspondientes:
 
 ![](/images/blog/202301-project_reports/main_form.png)
 
 - **Output directory**. Carpeta de salida donde se generará la estructura de carpetas para los informes. La carpeta principal tendrá el nombre del proyecto.
-- **Objects**. Conjuntos de datos para informes. La información corresponde con datos sobre el proyecto (título, nombre del fichero, crs...), las capas cargadas (nombre, tipo de capa, tipo de geometría...), los campos de las capas vectoriales (nombre del campo, tipo, alias...) y las composiciones gráficas (nombre, tipo, atlas...). La información es obtenida de distintas clases de PyQGIS (QgsProject, QgsFields, QgsLayoutManager...) El listado completo de campos está disponible en el repositorio de [GitHub](https://github.com/sigdeletras/project-reports-qgis-plugin/blob/master/README.md)
-- **Output formats**. Los formatos disponibles son CSV (una por cada tipo de objeto) y HTML. Es posible personalizar la hoja de estilos CSS del HTML editando la variable CSS existente en el fichero de la clase (QProjectReport.py)
+- **Objects**. La información recopilada corresponde con datos sobre el proyecto (título, nombre del fichero, crs...), las capas geográficas cargadas (nombre, tipo de capa, tipo de geometría...), los campos de las capas vectoriales (nombre del campo, tipo, alias...) y las composiciones gráficas (nombre, tipo, atlas...). La información es obtenida de distintas clases de PyQGIS (QgsProject, QgsFields, QgsLayoutManager...) El listado completo de campos está disponible en el repositorio de [GitHub](https://github.com/sigdeletras/project-reports-qgis-plugin/blob/master/README.md)
+- **Output formats**. Los formatos disponibles son CSV (una por cada tipo de objeto) y HTML. Es posible personalizar la hoja de estilos CSS del HTML editando la variable *CSS* existente en el fichero de la clase (QProjectReport.py)
 
 ![HTML](/images/blog/202301-project_reports/html_report.png)
 
-![](/images/blog/202301-project_reports/csv.png)
+![CSV](/images/blog/202301-project_reports/csv.png)
 
 ## Comentarios, aportes y contribuciones
 
-Todo es mejorable y por eso el complemento está abierto contribuciones. Por ejemplo, creo que sería interesante poder añadir la opción de salida para hojas de cálculo, añadir datos sobre los formularios, tablas relacionadas...
+Todo es mejorable y por eso el complemento está abierto contribuciones. Por ejemplo, creo que sería interesante poder añadir datos sobre los formularios, tablas relacionadas o incorporar la opción de salida para hojas de cálculo.
 
 Para aportes de código he añadido esta guía para ["Primeras contribuciones"](https://github.com/firstcontributions/first-contributions) de Github. Y para comentarios y aportes nada mejor que usar el sistema de [issues](https://github.com/sigdeletras/project-reports-qgis-plugin/issues).
+
+Un geosaludo 🖐 y ¡¡Feliz 2023!!

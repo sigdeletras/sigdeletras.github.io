@@ -14,9 +14,8 @@ tags:
 ---
 
 **Project Report** es un nuevo complemento pensado para recopilar información y propiedades de diferentes objetos de proyectos de QGIS, como capas, campos o composiciones y generar archivos de datos abiertos (CSV y HTML) con esta información. 
-
 <!--more-->
-
+![QGIS Plugin Project Reports](/images/blog/202301-project_reports/project_reports_qgis_plugin.png)
 ## Objetivos
 
 El desarrollo de este sencillo plugin de QGIS viene marcado por la necesidad de generar de forma rápida los metadatos vinculados sobre proyectos QGIS. 
@@ -38,11 +37,11 @@ El **plugin**** se encuentra disponible en el [repositorio oficial de complement
 
 Una vez instalado, el complemento es accesible desde el menú de complementos o desde la barra de herramientas.
 
-![](/images/blog/202301-project_reports/menu_toolbar.png)
+![Menu and toobar](/images/blog/202301-project_reports/menu_toolbar.png)
 
 Tras la activación, el complemento presenta unas opciones de configuración obligatorias partir de las cuales se creará los informes CSV o/o HTML correspondientes:
 
-![](/images/blog/202301-project_reports/main_form.png)
+![Main form](/images/blog/202301-project_reports/main_form.png)
 
 - **Output directory**. Carpeta de salida donde se generará la estructura de carpetas para los informes. La carpeta principal tendrá el nombre del proyecto.
 - **Objects**. La información recopilada corresponde con datos sobre el proyecto (título, nombre del fichero, crs...), las capas geográficas cargadas (nombre, tipo de capa, tipo de geometría...), los campos de las capas vectoriales (nombre del campo, tipo, alias...) y las composiciones gráficas (nombre, tipo, atlas...). La información es obtenida de distintas clases de PyQGIS (QgsProject, QgsFields, QgsLayoutManager...) El listado completo de campos está disponible en el repositorio de [GitHub](https://github.com/sigdeletras/project-reports-qgis-plugin/blob/master/README.md)

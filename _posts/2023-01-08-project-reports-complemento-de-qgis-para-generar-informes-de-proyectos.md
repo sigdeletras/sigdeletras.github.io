@@ -6,7 +6,7 @@ related: true
 header:
   teaser: "/images/blog/202301-project_reports/project_reports_qgis_plugin.png" 
 categories: 
-  - 2022
+  - 2023
 tags:
   - QGIS
   - PyQGIS

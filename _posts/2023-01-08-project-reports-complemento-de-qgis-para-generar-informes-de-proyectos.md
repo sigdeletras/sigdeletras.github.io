@@ -15,6 +15,7 @@ tags:
 
 **Project Reports** es un nuevo complemento pensado para recopilar información y propiedades de diferentes objetos de proyectos de QGIS, como capas, campos o composiciones y generar archivos de datos abiertos (CSV y HTML) con esta información. 
 <!--more-->
+
 ![QGIS Plugin Project Reports](/images/blog/202301-project_reports/project_reports_qgis_plugin.png)
 ## Objetivos
 

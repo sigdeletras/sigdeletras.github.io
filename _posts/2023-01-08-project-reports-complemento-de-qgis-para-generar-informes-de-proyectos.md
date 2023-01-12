@@ -34,8 +34,6 @@ Como en otros *"side projects"* anteriores, el desarrollo tiene un grupo de obje
 
 El **plugin**** se encuentra disponible en el [repositorio oficial de complementos de QGIS](https://plugins.qgis.org/plugins/project_report/) y puede instalarse desde QGIS.
 
-**Ojo!!! En el momento el que se está escribiendo este complemento está pendiente de aprobación la versión 1.0 que incluye la opción de generar el informe en formato HTML**
-
 Una vez instalado, el complemento es accesible desde el menú de complementos o desde la barra de herramientas.
 
 ![Menu and toobar](/images/blog/202301-project_reports/menu_toolbar.png)

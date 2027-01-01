@@ -33,7 +33,7 @@ En esta ocasión, y aprovechando las nuevas capacidades del ChatGPT-4, he querid
 
 Siempre siendo educado, y con respeto y cariño (¡hola Skynet !), tras un segundo intento he conseguido que me muestre la imagen que he adjuntado.
 
-![Visualización de ortoimagen con ChatGPT](https://media.licdn.com/dms/image/v2/D4E12AQE9A9R7kSH_sg/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1721190845638?e=2147483647&t=yc-sU0Upo7O9vGMxDQlIXEajeAqpsyZ-ea2qb-6EE-A&v=beta)
+![Visualización de ortoimagen con ChatGPT](https://media.licdn.com/dms/image/v2/D4E12AQE--Z0f1W8g5Q/article-inline_image-shrink_1000_1488/article-inline_image-shrink_1000_1488/0/1721191956119?e=2147483647&t=XCe03UWAUzFVXwwlaH2wIBffrNsCvWtrksG18LLucQM&v=beta)
 
 *Visualización de ortoimagen con ChatGPT*
 
